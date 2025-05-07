@@ -1,0 +1,72 @@
+<form [formGroup]="vehicleForm"  (ngSubmit)="formDetailsFn()">
+    <div class="form-group">
+        <label for="exampleInputEmail1">Vehicle Number</label>
+        <input type="text" formControlName="vehicleNumber" class="form-control" id="exampleInputEmail1"
+            aria-describedby="emailHelp" placeholder="Enter vehicle Number">
+            <small
+                *ngIf="vehicleForm?.get('vehicleNumber')?.invalid && vehicleForm?.get('vehicleNumber')?.touched || !isFormValid && vehicleForm?.get('vehicleNumber')?.invalid">Invalid
+                Vehicle Number</small>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputEmail1">Type of Vehicle</label>
+        <select class="form-select" formControlName="typeOfVehicle" aria-label="Default select example">
+            <option selected>Open this select menu</option>
+            <option value="LMW">LMW</option>
+            <option value="HV">HV</option>
+            <option value="others">others</option>
+        </select>
+        <small
+            *ngIf="vehicleForm?.get('typeOfVehicle')?.invalid && vehicleForm?.get('typeOfVehicle')?.touched || !isFormValid && vehicleForm?.get('typeOfVehicle')?.invalid">Invalid
+            Type of Vehicle</small>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputEmail1">Vehicle Capacity</label>
+        <input type="email" formControlName="vehicleCapacity" class="form-control" id="exampleInputEmail1"
+            aria-describedby="emailHelp" placeholder="Enter vehicle Capacity">
+        <small
+            *ngIf="vehicleForm?.get('vehicleCapacity')?.invalid && vehicleForm?.get('vehicleCapacity')?.touched || !isFormValid && vehicleForm?.get('vehicleCapacity')?.invalid">Invalid
+            Vehicle Capacity</small>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputPassword1">Year of Making</label>
+        <input type="text" formControlName="yearOfMaking" class="form-control" id="exampleInputPassword1"
+            placeholder="Year Of Making">
+            <small class="error-message"
+                *ngIf="vehicleForm?.get('yearOfMaking')?.invalid && vehicleForm?.get('yearOfMaking')?.touched || !isFormValid && vehicleForm?.get('yearOfMaking')?.invalid">Invalid
+                Year Of Making</small>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputEmail1">Manufacturer Name</label>
+        <select class="form-select" formControlName="manufacturerName" aria-label="Default select example">
+            <option selected>Open this select menu</option>
+            <option value="mahindra">Mahindra</option>
+            <option value="eicher">Eicher</option>
+            <option value="bharatbenz">Bharath Benz</option>
+        </select>
+        <small
+            *ngIf="vehicleForm?.get('manufacturerName')?.invalid && vehicleForm?.get('manufacturerName')?.touched || !isFormValid && vehicleForm?.get('manufacturerName')?.invalid">Invalid
+            Manufacturer Name</small>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputEmail1">Vehicle Model</label>
+        <select class="form-select" formControlName="vehicleModel" aria-label="Default select example">
+            <option selected>Open this select menu</option>
+            <option value="LMW">LMW</option>
+            <option value="HV">HV</option>
+            <option value="others">others</option>
+        </select>
+        <small
+            *ngIf="vehicleForm?.get('vehicleModel')?.invalid && vehicleForm?.get('vehicleModel')?.touched || !isFormValid && vehicleForm?.get('vehicleModel')?.invalid">Invalid
+            Vehicle Model</small>
+    </div>
+    <div class="example-flex-container py-3">
+        <div class="example-button-container">
+            <button class="btn btn-primary submit border rounded" type="submit">
+                Add
+            </button>
+            <button class="btn btn-secondary border rounded">
+                Cancel
+            </button>
+        </div>
+    </div>
+</form>

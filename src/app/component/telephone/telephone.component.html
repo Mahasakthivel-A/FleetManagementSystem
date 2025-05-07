@@ -1,0 +1,35 @@
+<form [formGroup]="telephone" (ngSubmit)="formDetailsFn()">
+    <div class="form-group">
+      <label for="exampleInputEmail1">Vehicle Model</label>
+      <select class="form-select" formControlName="telephone" aria-label="Default select example">
+        <option selected disabled>Open this select menu</option>
+        <option value="LMW">LMW</option>
+        <option value="HV">HV</option>
+        <option value="others">Others</option>
+      </select>
+      <small *ngIf="telephone.get('telephone')?.invalid && (telephone.get('telephone')?.touched || !isFormValid)">
+        Invalid Vehicle Model
+      </small>
+    </div>
+  
+    <ngx-intl-tel-input
+      [cssClass]="'custom'"
+      [preferredCountries]="[CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+      [enableAutoCountrySelect]="false"
+      [enablePlaceholder]="true"
+      [searchCountryFlag]="true"
+      [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+      [selectFirstCountry]="false"
+      [selectedCountryISO]="CountryISO.India"
+      formControlName="phone">
+    </ngx-intl-tel-input>
+  
+    <div class="example-flex-container py-3">
+      <div class="example-button-container">
+        <button class="btn btn-primary submit border rounded" type="submit">
+          Add
+        </button>
+      </div>
+    </div>
+  </form>
+  

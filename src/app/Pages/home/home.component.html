@@ -1,0 +1,97 @@
+<div class="p-3" >
+    <div class="body border rounded">
+        <div class="d-flex p-2 bg-light border-bottom">
+            <div class="homeIconGradient border rounded px-2">
+                <i class="bi bi-house"></i>
+            </div>
+            &nbsp;Home
+        </div>
+        <div class="p-1 d-flex justify-content-between flex-wrap">
+            <div *ngFor="let data of userData;" class="p-3">
+                <div class="card d-flex flex-row justify-content-between" style="background-color:{{data.color}};">
+                    <div>
+                        <div class="text-light px-1 py-2">
+                            {{ data.name }}
+                        </div>
+                        <div class="px-3">
+                            <div class="d-flex">
+                                <h2 class="text-light">{{data.count}}</h2>
+                                <h5 class="py-3 text-light fw-bold" *ngIf="data.name==='Orders'">/per day</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-4">
+                        <i class={{data.icon}}></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex">
+            <div class="w-50 px-4">
+                <h4 class="px-4">#Delivered Manifest</h4>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="pieChart d-flex px-4">
+                <h4 class="px-4">%Delivered Orders</h4>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="p-3">
+            <h4>Pending Order List</h4>
+            <div class="d-flex justify-content-between">
+                <div class="w-25 input-group mb-3 ">
+                    <span class="input-group-text" id="basic-addon1">Search Here</span>
+                    <input type="text" class="form-control" placeholder="Username" aria-label="Username"
+                        aria-describedby="basic-addon1">
+                </div>
+                <div>
+                    <button mat-stroked-button>Basic</button>
+                </div>
+            </div>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Order No</th>
+                        <th scope="col">Customer Name</th>
+                        <th scope="col">Delivery date</th>
+                        <th scope="col">ETA</th>
+                        <th scope="col">City</th>
+                        <th scope="col">Order Status </th>
+                        <th scope="col">Payment Status </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (data of orderList; track data.customerName) {
+                    <tr>
+                        <th scope="row">{{ data.orderNo }}</th>
+                        <td>{{ data.customerName }}</td>
+                        <td>{{ data.deliveryDate }}</td>
+                        <td>{{ data.ETA }}</td>
+                        <td>{{ data.city }}</td>
+                        <td>{{ data.orderStatus }}</td>
+                        <td>{{ data.paymentStatus }}</td>
+
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between p-2">
+                <ngb-pagination [collectionSize]="collectionSize" [(page)]="page" [pageSize]="pageSize"
+                    (pageChange)="refreshCountries()">
+                </ngb-pagination>
+
+                <select class="form-select" style="width: auto" [(ngModel)]="pageSize"
+                    (ngModelChange)="refreshCountries()">
+                    <option [ngValue]="2">2 items per page</option>
+                    <option [ngValue]="4">4 items per page</option>
+                    <option [ngValue]="6">6 items per page</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>

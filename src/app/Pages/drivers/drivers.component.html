@@ -1,0 +1,87 @@
+<div class="body p-5">
+    <div class="d-flex justify-content-between px-5 py-2">
+        <h3>Drivers</h3>
+        <app-dynamic-modal [action]="addButton"></app-dynamic-modal>
+    </div>
+    <div class="p-3 table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Mobile</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Experience</th>
+                    <th scope="col">Type Of Employee</th>
+                    <th scope="col">Assigned Vehicle</th>
+                    <th scope="col" class="d-flex justify-content-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (data of drivers; track data._id;let i= $index) {
+                <tr>
+                    <td scope="row">{{ currentPage*pageSize - (pageSize-i)+1}}</td>
+                    <td>
+
+                        {{ data.name }}
+                    </td>
+                    <td>{{ data.mobile }}</td>
+                    <td>{{ data.location }}</td>
+                    <td>{{ data.email }}</td>
+                    <td>{{ data.age || "--" }}</td>
+                    <td>{{ data.experience || "--"}}</td>
+                    <td>{{ data.typeofemployee || "--" }}</td>
+                    <td>{{ data.vehiclenumber || "--" }}</td>
+                    <td class="d-flex justify-content-center">
+                        <div class="d-flex bg-transparent text-light px-2">
+                            <app-dynamic-modal [action]="{        
+                                name: 'editDriver',
+                                class: 'btn btn-link bg-warning text-white',
+                                icon: 'bi bi-pen-fill',
+                                tab: 'driver',
+                                id: data._id
+                        }"></app-dynamic-modal>
+
+                        </div>
+                        <div class="d-flex text-light">
+                            <app-dynamic-modal 
+                            [action]="{
+                                name: 'delete',
+                                class: 'btn btn-link bg-danger text-white',
+                                icon: 'bi bi-trash-fill',
+                                tab: 'driver',
+                                id: data._id
+                            }"
+                        ></app-dynamic-modal>
+                        
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center border rounded">
+                <div (click)="paginationFn('-')" class="rounded px-3 py-2 bg-secondary text-white">
+                    <i class="bi bi-chevron-left"></i>
+                </div>
+                <div class="px-3 py-2">{{page}}</div>
+                <div (click)="paginationFn('+')" class="rounded px-3 py-2 bg-secondary text-white">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+            <span>
+                <div class="d-flex align-items-center justify-content-end position-relative">
+                    <input type="text" class="form-control rounded-left p-2" style="width: auto"
+                        (change)="paginationFn()" [(ngModel)]=pageSize>
+                    <div class="position-absolute border rounded p-2 bg-secondary text-light"><i
+                            class="bi bi-caret-right"></i></div>
+                </div>
+                <small class="text-danger">{{pageError}}</small>
+            </span>
+        </div>
+    </div>
+</div>

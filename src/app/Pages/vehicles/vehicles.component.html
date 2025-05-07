@@ -1,0 +1,75 @@
+<div class="body p-5">
+    <div class="d-flex justify-content-between px-5 py-2">
+        <h3>Vehicles</h3>
+        <app-dynamic-modal [action]="addButton"></app-dynamic-modal>
+    </div>
+    <div class="p-3">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Vehicle Number</th>
+                    <th scope="col">Type of Vehicle</th>
+                    <th scope="col">Vehicle Capacity</th>
+                    <th scope="col">Year of Making</th>
+                    <th scope="col">Manufacturer Name</th>
+                    <th scope="col">Vehicle Model</th>
+                    <th scope="col">Driver Assigned</th>
+                    <th scope="col">Customer Name</th>
+                    <th scope="col">Order Number</th>
+                    <th scope="col" class="d-flex justify-content-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (data of vehicles; track data.vehiclenumber;let i=$index) {
+                <tr>
+                    <td scope="row">{{ currentPage*pageSize - (pageSize-i)+1}}</td>
+                    <td>
+                        {{ data.vehiclenumber }}
+                    </td>
+                    <td>{{ data.typeofvehicle }}</td>
+                    <td>{{ data.vehiclecapacity | number }}</td>
+                    <td>{{ data.yearofmaking }}</td>
+                    <td>{{ data.manufacturername }}</td>
+                    <td>{{ data.vehiclemodel }}</td>
+                    <td>{{ data.assigneddriver?.name || "--" }}</td>
+                    <td>{{data.orderdetails?.customername || " -- "}}
+                    </td>
+                    <td>
+                        {{data.orderdetails?.ordernumber || " -- "}}
+                    </td>
+                    <td class="d-flex justify-content-center">
+                        <div class="d-flex bg-transparent text-light px-2">
+                            <button class="bg-primary border px-3 text-light border rounded"><i
+                                    class="bi bi-pen-fill"></i></button>
+                        </div>
+                        <div (click)="setDeleteId(data.vehiclenumber.toString())" class="d-flex text-light">
+                            <app-dynamic-modal [action]="deleteButton"></app-dynamic-modal>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center border rounded">
+                <div (click)="paginationFn('-')" class="rounded px-3 py-2 bg-secondary text-white">
+                    <i class="bi bi-chevron-left"></i>
+                </div>
+                <div class="px-3 py-2">{{page}}</div>
+                <div (click)="paginationFn('+')" class="rounded px-3 py-2 bg-secondary text-white">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+            <span>
+                <div class="d-flex align-items-center justify-content-end position-relative">
+                    <input type="text" class="form-control rounded-left p-2" style="width: auto"
+                        (change)="paginationFn()" [(ngModel)]=pageSize>
+                    <div class="position-absolute border rounded p-2 bg-secondary text-light"><i
+                            class="bi bi-caret-right"></i></div>
+                </div>
+                <small class="text-danger">{{pageError}}</small>
+            </span>
+        </div>
+    </div>
+</div>

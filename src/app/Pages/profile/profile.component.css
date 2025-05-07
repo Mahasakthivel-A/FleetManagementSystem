@@ -1,0 +1,15 @@
+.form-group{
+    padding: 10px;
+}
+small{
+    color: red;
+}
+.body{
+    width:150vh;
+}
+.profile-heading{
+    color: #00143C;
+}
+.image-container{
+    background-color: #00143C;
+}

@@ -1,0 +1,6 @@
+@media (min-width: 576px) {
+    .modal {
+        --bs-modal-margin: 8rem;
+        --bs-modal-box-shadow: var(--bs-box-shadow);
+    }
+}

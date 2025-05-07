@@ -1,0 +1,49 @@
+.heading{
+    text-align: center;
+    color: gray;
+}
+.body{
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #00143C;
+}
+.user-profile{
+    width: 200px;
+    padding: 10px;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color:white;
+    border: 2px solid gray;
+    border-radius: 10px;
+    width: 470px;
+    height: 500px;
+    padding: 20px;
+}
+.form-group{
+  padding:10px;
+}
+.example-full-width {
+    width: 100%;
+    padding-bottom: 30px;
+  }
+  .example-button-container {
+    display: flex;
+    justify-content: center;
+    width: 200%;
+  }
+  .example-flex-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  } 
+  small{
+    color: red;
+  }
+  

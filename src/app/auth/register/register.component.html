@@ -1,0 +1,174 @@
+<div class="body">
+    <div class="container">
+        <div class="heading">
+            <h4>REGISTER</h4>
+        </div>
+        <span class="form-container">
+            <form [formGroup]="registerForm" (ngSubmit)="formDetailsFn()">
+                <div>
+                    <div class=" form-group d-flex justify-content-around">
+                        <label>You are a :</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="superadmin" value="superadmin"
+                                formControlName="UserRole" />
+                            <label class="form-check-label" for="option1">Super Admin</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="admin" value="admin"
+                                formControlName="UserRole" />
+                            <label class="form-check-label" for="option2">Admin</label>
+                        </div>
+                    </div>
+                    <small *ngIf="registerForm?.get('UserRole')?.invalid && registerForm?.get('UserRole')?.touched">Role
+                        is Required.</small>
+                </div>
+                <div class="d-flex">
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Name</label>
+                        <input type="text" formControlName="name" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter Name">
+                        <small *ngIf="registerForm?.get('name')?.invalid && registerForm?.get('name')?.touched">Invalid
+                            Name</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Mobile No</label>
+                        <input type="text" formControlName="mobile" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter Mobile No.">
+                        <small
+                            *ngIf="registerForm.get('mobile')?.invalid && registerForm.get('mobile')?.touched ">Invalid
+                            Phone Number</small>
+                    </div>
+                </div>
+                <div class="d-flex">
+                    <div class="form-group w-50">
+                        <label for="exampleInputEmail1">Email address</label>
+                        <input type="email" formControlName="email" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter email">
+                        <small
+                            *ngIf="registerForm?.get('email')?.invalid && registerForm?.get('email')?.touched ">Invalid
+                            Email</small>
+                    </div>
+                    <div class="form-group w-50 position-relative">
+                        <label for="exampleInputPassword1">Password</label>
+                        <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                            class="form-control" id="exampleInputPassword1" placeholder="Password">
+
+                        <span type="button" class="btn btn-sm border-0 text-primary position-absolute"
+                            style="top: 50%; right: 10px;transform: translate(0,-4px);"
+                            (click)="togglePasswordVisibility()">
+                            <i *ngIf="!showPassword" class="bi bi-eye-fill "></i>
+                            <i *ngIf="showPassword" class="bi bi-eye-slash-fill"></i>
+                        </span>
+                        <small
+                            *ngIf="registerForm?.get('password')?.invalid && registerForm?.get('password')?.touched ">Invalid
+                            Password</small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Location</label>
+                    <select class="form-select" formControlName="location" aria-label="Default select example">
+                        <option value="coimbatore">Coimbatore</option>
+                        <option value="tirupur">Tirupur</option>
+                        <option value="madurai">Madurai</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="other">other</option>
+                    </select>
+                    <small
+                        *ngIf="registerForm.get('location')?.invalid && registerForm.get('location')?.touched">Location
+                        is required.</small>
+                </div>
+                <div class="d-flex">
+                    <div class="form-group" [ngClass]="registerForm.value.UserRole!=='admin' ? 'w-100' : 'w-50'">
+                        <label for="exampleInputPassword1">{{registerForm.value.UserRole==='superadmin' ?'Super Admin ID' : "Owner ID"}}</label>
+                        <input type="password" formControlName="superadminid" class="form-control"
+                            id="exampleInputPassword1" [placeholder]="registerForm.value.UserRole==='superadmin' ?'Super Admin ID' : 'Owner ID'">
+                        <small class="error-message"
+                            *ngIf="registerForm?.get('superadminid')?.invalid && registerForm?.get('superadminid')?.touched">Invalid
+                            {{registerForm.value.UserRole==='superadmin' ?'Super Admin ID' : "Owner ID"}}</small>
+                    </div>
+                    <div *ngIf="registerForm.value.UserRole==='admin'" class="form-group w-50">
+                        <label for="exampleInputPassword1">Admin ID</label>
+                        <input type="password" formControlName="adminid" class="form-control" id="exampleInputPassword1"
+                            placeholder="Admin ID">
+                        <small class="error-message"
+                            *ngIf="registerForm?.get('adminid')?.invalid && registerForm?.get('adminid')?.touched">Invalid
+                            Admin ID</small>
+                    </div>
+                </div>
+                <div class=" form-group d-flex  justify-content-around">
+                    <label>Role :</label>
+                    <div *ngIf="registerForm.value.UserRole!=='admin'" class="form-check">
+                        <input class="form-check-input" type="radio" id="superadmin" value="superadmin"
+                            formControlName="role" />
+                        <label class="form-check-label" for="option1">Super Admin</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="admin" value="admin" formControlName="role" />
+                        <label class="form-check-label" for="option2">Admin</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="tenant" value="tenant"
+                            formControlName="role" />
+                        <label class="form-check-label" for="option2">Tenant</label>
+                    </div>
+                    <small class="error-message"
+                        *ngIf="registerForm?.get('role')?.invalid && registerForm?.get('role')?.touched">Role is
+                        Required.</small>
+                </div>
+                <div class="d-flex" *ngIf="registerForm.value.role==='tenant'">
+
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Age</label>
+                        <input type="text" formControlName="age" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter Age">
+                        <small *ngIf="registerForm.get('age')?.invalid && registerForm.get('age')?.touched">Invalid
+                            Age</small>
+                    </div>
+                    <!-- <div class="form-group w-50">
+                        <label for="exampleInputEmail1">Vehicle Number</label>
+                        <input type="text" formControlName="vehicleNumber" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter vehicle Number">
+                        <small
+                            *ngIf="registerForm.get('vehicleNumber')?.invalid && registerForm.get('vehicleNumber')?.touched">Invalid
+                            Vehicle Number</small>
+                    </div> -->
+                </div>
+                <div class="d-flex" *ngIf="registerForm.value.role==='tenant'">
+                    <div class="form-group w-50">
+                        <label for="exampleInputEmail1">Type of Employee</label>
+                        <select class="form-select" formControlName="typeOfEmployee"
+                            aria-label="Default select example">
+                            <option value="temporary">Temporary</option>
+                            <option value="permanent">Permanent</option>
+                            <option value="others">others</option>
+                        </select>
+                        <small
+                            *ngIf="registerForm.get('typeOfEmployee')?.invalid && registerForm.get('typeOfEmployee')?.touched">Invalid
+                            Type of Employee</small>
+                    </div>
+                    <div class="form-group w-50">
+                        <label for="exampleInputEmail1">Experience</label>
+                        <input type="text" formControlName="experience" class="form-control" id="exampleInputEmail1"
+                            aria-describedby="emailHelp" placeholder="Enter Experience">
+                        <small
+                            *ngIf="registerForm.get('experience')?.invalid && registerForm.get('experience')?.touched">Invalid
+                            Experience</small>
+                    </div>
+                </div>
+                <div class="example-flex-container py-3">
+                    <div class="example-button-container">
+                        <button class="btn btn-primary submit border rounded" type="submit">
+                            Register
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div style="cursor: pointer;" class="d-flex flex-column align-items-center">
+                <p>Already have an Account?</p>
+                <div [routerLink]="['/login']">Login</div>
+            </div>
+        </span>
+    </div>
+</div>

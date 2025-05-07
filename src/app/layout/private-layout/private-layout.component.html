@@ -1,0 +1,6 @@
+<app-header class="w-100 "></app-header>
+  <div class="content d-flex justify-content-start" [ngClass]="{ 'sidebarExpanded': sidebarExpanded }">
+    <app-sidebar [isExpanded]="sidebarExpanded" (toggleSidebar)="sidebarExpanded = !sidebarExpanded">
+    </app-sidebar>
+    <router-outlet></router-outlet>
+  </div>

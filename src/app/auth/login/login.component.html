@@ -1,0 +1,51 @@
+<ng-template #successLogin><i class="bi bi-box-arrow-in-right"></i> Login Success. Welcome ... </ng-template>
+
+<ng-template #failureLogin><i class="bi bi-exclamation-diamond"></i> Login Failed. Please Try Again </ng-template>
+<div class="body">
+    <div class="container">
+        <div class="heading">
+            <h4>LOGIN</h4>
+        </div>
+        <span class="form-container">
+            <form [formGroup]="loginForm" (ngSubmit)="formDetailsFn(successLogin,failureLogin)">
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Email address</label>
+                    <input type="email" formControlName="email" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" placeholder="Enter email">
+                    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone
+                        else.</small>
+                </div>
+                <small *ngIf="loginForm?.get('email')?.invalid && loginForm?.get('email')?.touched">Invalid
+                    Email</small>
+                <div class="form-group position-relative">
+                    <label for="exampleInputPassword1">Password</label>
+                    <input [type]="showPassword ? 'text' : 'password'" formControlName="password" class="form-control"
+                        id="exampleInputPassword1" placeholder="Password">
+
+                    <span type="button" class="btn btn-sm border-0 text-primary position-absolute"
+                        style="top: 50%; right: 10px;transform: translate(0,-4px);"
+                        (click)="togglePasswordVisibility()">
+                        <i *ngIf="!showPassword" class="bi bi-eye-fill "></i>
+                        <i *ngIf="showPassword" class="bi bi-eye-slash-fill"></i>
+                    </span>
+                </div>
+
+                <small *ngIf="loginForm?.get('password')?.invalid && loginForm?.get('password')?.touched">
+                    Invalid Password
+                </small>
+
+                <div class="example-flex-container py-3">
+                    <div class="example-button-container">
+                        <button class="submit btn btn-primary" type="submit">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </span>
+        <p>Don't have an Account?</p>
+        <div style="cursor: pointer;" [routerLink]="['/register']">Register</div>
+    </div>
+</div>
+
+<app-toast-container aria-live="polite" aria-atomic="true"></app-toast-container>

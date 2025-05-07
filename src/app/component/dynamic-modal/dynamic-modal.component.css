@@ -1,0 +1,11 @@
+.form-group{
+    padding: 6px;
+}
+small{
+    color: red;
+}
+form{
+    height: 500px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}

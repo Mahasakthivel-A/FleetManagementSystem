@@ -1,0 +1,9 @@
+.toolbar{
+    display: flex;
+    justify-content: space-between;
+}
+.header{
+    height: 10vh;
+    background-color: white;
+    
+}

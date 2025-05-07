@@ -1,0 +1,406 @@
+<ng-template #addVehicle let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">{{action.label}}</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="closeFn(d,vehicleForm)"></button>
+	</div>
+	<div class="modal-body">
+		<form [formGroup]="vehicleForm" (ngSubmit)="vehicleFormDetailsFn()">
+			<div class="form-group">
+				<label for="exampleInputEmail1">Vehicle Number</label>
+				<input type="text" formControlName="vehicleNumber" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter vehicle Number">
+				<small
+					*ngIf="vehicleForm?.get('vehicleNumber')?.invalid && vehicleForm?.get('vehicleNumber')?.touched || !isVehicleFormValid && vehicleForm?.get('vehicleNumber')?.invalid">Invalid
+					Vehicle Number</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Type of Vehicle</label>
+				<select class="form-select" formControlName="typeOfVehicle" aria-label="Default select example">
+					<option value="Tempo">Tempo</option>
+					<option value="Truck">Truck</option>
+					<option value="Bus">Bus</option>
+					<option value="Van">Van</option>
+					<option value="Car">Car</option>
+					<option value="MiniVan">Mini Van</option>
+				</select>
+				<small
+					*ngIf="vehicleForm?.get('typeOfVehicle')?.invalid && vehicleForm?.get('typeOfVehicle')?.touched || !isVehicleFormValid && vehicleForm?.get('typeOfVehicle')?.invalid">Type
+					of Vehicle is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Driver Name</label>
+				<select class="form-select" formControlName="assigneddriver" aria-label="Default select example">
+					@for(data of freeDrivers; track data.name;let i= $index){
+					<option [ngValue]='{ id: data.email,name : data.name}'>{{data.name}}</option>
+					}
+					<option value="not assigned">No Driver right now</option>
+				</select>
+				<small
+					*ngIf="vehicleForm.get('assigneddriver')?.invalid && vehicleForm.get('assigneddriver')?.touched || !isVehicleFormValid && vehicleForm.get('assigneddriver')?.invalid">Driver
+					Name is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Vehicle Capacity(in Tons.)</label>
+				<input type="number" formControlName="vehicleCapacity" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter vehicle Capacity">
+				<small
+					*ngIf="vehicleForm?.get('vehicleCapacity')?.invalid && vehicleForm?.get('vehicleCapacity')?.touched || !isVehicleFormValid && vehicleForm?.get('vehicleCapacity')?.invalid">Vehicle
+					Capacity is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputPassword1">Year of Making</label>
+				<input type="number" formControlName="yearOfMaking" class="form-control" id="exampleInputPassword1"
+					placeholder="Year Of Making">
+				<small class="error-message"
+					*ngIf="vehicleForm?.get('yearOfMaking')?.invalid && vehicleForm?.get('yearOfMaking')?.touched || !isVehicleFormValid && vehicleForm?.get('yearOfMaking')?.invalid">Year
+					Of Making is Required</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Manufacturer Name</label>
+				<select class="form-select" formControlName="manufacturerName" aria-label="Default select example">
+					<option value="mahindra">Mahindra</option>
+					<option value="eicher">Eicher</option>
+					<option value="bharatbenz">Bharath Benz</option>
+				</select>
+				<small
+					*ngIf="vehicleForm?.get('manufacturerName')?.invalid && vehicleForm?.get('manufacturerName')?.touched || !isVehicleFormValid && vehicleForm?.get('manufacturerName')?.invalid">Manufacturer
+					Name is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Vehicle Model</label>
+				<select class="form-select" formControlName="vehicleModel" aria-label="Default select example">
+					<option value="LMW">LMW</option>
+					<option value="HV">HV</option>
+					<option value="others">others</option>
+				</select>
+				<small
+					*ngIf="vehicleForm?.get('vehicleModel')?.invalid && vehicleForm?.get('vehicleModel')?.touched || !isVehicleFormValid && vehicleForm?.get('vehicleModel')?.invalid">Vehicle
+					Model is Required.</small>
+			</div>
+			<div class="d-flex justify-content-center">
+				<div class="example-flex-containe d-flex justify-content-evenly w-50 py-3">
+					<button type="button" class="btn btn-secondary p-2" aria-label="Close"
+						(click)="closeFn(d,vehicleForm)">Cancel</button>
+					<button class="btn btn-primary submit border rounded" type="submit">
+						Add
+					</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	<!-- <div class="modal-footer">
+		<button type="button" class="btn btn-primary" (click)='action.functionName()'>Save</button>
+		<button type="button" class="btn btn-secondary" (click)='d()'>Cancel</button>
+	</div> -->
+</ng-template>
+<ng-template #delete let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Delete</h4>
+	</div>
+	<div class="modal-body">
+		Are you sure you want delete ?
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-primary" (click)='deleteFn(action.tab,action.id,d)'>Delete</button>
+		<button type="button" class="btn btn-secondary" (click)="d('')">Cancel</button>
+	</div>
+</ng-template>
+<ng-template #addDriver let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">{{action.label || "Edit Driver"}}</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="closeFn(d,driverForm)"></button>
+	</div>
+	<div class="modal-body">
+		<form [formGroup]="driverForm" (ngSubmit)="driverFormDetailsFn()">
+			<div class="form-group">
+				<label for="exampleInputEmail1">Name</label>
+				<input type="text" formControlName="name" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Ente Name">
+				<small
+					*ngIf="driverForm?.get('name')?.invalid && driverForm?.get('name')?.touched || !isDriverFormValid && driverForm?.get('name')?.invalid">Invalid
+					Name</small>
+			</div>
+			<div>
+				<div (click)="clearVehicleNumber()" class=" form-group d-flex justify-content-around">
+					<label>New Vehicle :</label>
+					<div class="form-check">
+						<input class="form-check-input" type="radio" id="true" value=true
+							formControlName="newVehicle" />
+						<label class="form-check-label" for="option1">Yes</label>
+					</div>
+
+					<div (click)="setVehicleNumber()" class="form-check">
+						<input class="form-check-input" type="radio" id="false" value=false
+							formControlName="newVehicle" />
+						<label class="form-check-label" for="option2">No</label>
+					</div>
+				</div>
+				<small
+					*ngIf="driverForm.get('newVehicle')?.invalid && driverForm.get('newVehicle')?.touched  || !isDriverFormValid && driverForm.get('newVehicle')?.invalid">New
+					Vehicle
+					is Required.</small>
+			</div>
+			<div *ngIf="driverForm.value.newVehicle==='true'" class="form-group">
+				<label for="exampleInputEmail1">Vehicle Number</label>
+				<input type="text" formControlName="vehicleNumber" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter vehicle Number">
+				<small
+					*ngIf="driverForm.get('vehicleNumber')?.invalid && driverForm.get('vehicleNumber')?.touched || !isDriverFormValid && driverForm.get('vehicleNumber')?.invalid">Invalid
+					Vehicle Number</small>
+			</div>
+			<div *ngIf="driverForm.value.newVehicle==='false'" class="form-group">
+				<label for="exampleInputEmail1">Vehicle Number</label>
+				<select class="form-select" formControlName="vehicleNumber" aria-label="Default select example">
+					@for(data of freeVehicles; track data.vehiclenumber;let i= $index){
+					<option value={{data.vehiclenumber}}>{{data.vehiclenumber}}</option>
+					}
+					@for(data of assignedVehicles; track data.vehiclenumber;let i= $index){
+					<option
+						*ngIf="action.name==='editDriver' && data.vehiclenumber===driverForm.get('vehicleNumber')?.value"
+						value={{data.vehiclenumber}}>{{data.vehiclenumber}}</option>
+					}
+					<option value="not assigned">No Vehicle right now</option>
+				</select>
+				<small
+					*ngIf="driverForm?.get('vehicleNumber')?.invalid && driverForm?.get('vehicleNumber')?.touched || !isDriverFormValid && driverForm?.get('vehicleNumber')?.invalid">Invalid
+					Vehicle Number.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Email address</label>
+				<input type="email" formControlName="email" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter email">
+				<small
+					*ngIf="driverForm?.get('email')?.invalid && driverForm?.get('email')?.touched || !isDriverFormValid && driverForm?.get('email')?.invalid">Invalid
+					Email</small>
+			</div>
+			<div *ngIf="action.name!=='editDriver'" class="form-group w-100 position-relative">
+				<label for="exampleInputPassword1">Password</label>
+				<input [type]="showPassword ? 'text' : 'password'" formControlName="password" class="form-control"
+					id="exampleInputPassword1" placeholder="Password">
+
+				<span type="button" class="btn btn-sm border-0 text-primary position-absolute"
+					style="top: 50%; right: 10px;transform: translate(0,-4px);" (click)="togglePasswordVisibility()">
+					<i *ngIf="!showPassword" class="bi bi-eye-fill "></i>
+					<i *ngIf="showPassword" class="bi bi-eye-slash-fill"></i>
+				</span>
+				<small *ngIf="driverForm.get('password')?.invalid && driverForm.get('password')?.touched ">Invalid
+					Password</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Age</label>
+				<input type="text" formControlName="age" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Age">
+				<small
+					*ngIf="driverForm?.get('age')?.invalid && driverForm?.get('age')?.touched || !isDriverFormValid && driverForm?.get('age')?.invalid">Invalid
+					Age</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Mobile No</label>
+				<input type="text" formControlName="mobile" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Mobile No.">
+				<small
+					*ngIf="driverForm?.get('mobile')?.invalid && driverForm?.get('mobile')?.touched || !isDriverFormValid && driverForm?.get('mobile')?.invalid">Invalid
+					Mobile No</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Experience</label>
+				<input type="text" formControlName="experience" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Experience">
+				<small
+					*ngIf="driverForm?.get('experience')?.invalid && driverForm?.get('experience')?.touched || !isDriverFormValid && driverForm?.get('experience')?.invalid">Invalid
+					Experience</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Location</label>
+				<select class="form-select" formControlName="location" aria-label="Default select example">
+					<option value="coimbatore">Coimbatore</option>
+					<option value="tirupur">Tirupur</option>
+					<option value="madurai">Madurai</option>
+					<option value="chennai">Chennai</option>
+					<option value="other">other</option>
+				</select>
+				<small
+					*ngIf="driverForm?.get('location')?.invalid && driverForm?.get('location')?.touched || !isDriverFormValid && driverForm?.get('location')?.invalid">Invalid
+					Location</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Type of Employee</label>
+				<select class="form-select" formControlName="typeOfEmployee" aria-label="Default select example">
+					<option value="temporary">Temporary</option>
+					<option value="permanent">Permanent</option>
+					<option value="others">others</option>
+				</select>
+				<small
+					*ngIf="driverForm?.get('typeOfEmployee')?.invalid && driverForm?.get('typeOfEmployee')?.touched || !isDriverFormValid && driverForm?.get('typeOfEmployee')?.invalid">Invalid
+					Type of Employee</small>
+			</div>
+			<div class="d-flex justify-content-center">
+				<div class="example-flex-containe d-flex justify-content-evenly w-50 py-3">
+					<button type="button" class="btn btn-secondary p-2" aria-label="Close"
+						(click)="closeFn(d,driverForm)">Cancel</button>
+					<button class="btn btn-primary submit border rounded" type="submit">
+						Add
+					</button>
+				</div>
+			</div>
+		</form>
+
+	</div>
+</ng-template>
+<ng-template #addOrder let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">{{action.label}}</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="closeFn(d,orderForm)"></button>
+	</div>
+	<div class="modal-body">
+		<form [formGroup]="orderForm" (ngSubmit)="orderFormDetailsFn(d,orderForm)">
+			<div class="form-group">
+				<label for="exampleInputEmail1">Customer Name</label>
+				<input type="text" formControlName="customername" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Customer Name">
+				<small
+					*ngIf="orderForm.get('customername')?.invalid && orderForm.get('customername')?.touched || !isOrderFormValid && driverForm?.get('customername')?.invalid">Invalid
+					Customer Name</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Order Number</label>
+				<input type="text" formControlName="ordernumber" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter order Number">
+				<small
+					*ngIf="orderForm.get('ordernumber')?.invalid && orderForm.get('ordernumber')?.touched || !isOrderFormValid && orderForm.get('ordernumber')?.invalid">Invalid
+					Order Number</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Order Date</label>
+				<input type="date" formControlName="orderdate" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Order Date">
+				<small
+					*ngIf="orderForm.get('orderdate')?.invalid && orderForm.get('orderdate')?.touched || !isOrderFormValid && driverForm?.get('orderdate')?.invalid">Order
+					Date is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Delivery Date</label>
+				<input type="date" formControlName="deliverydate" class="form-control" id="exampleInputEmail1"
+					aria-describedby="emailHelp" placeholder="Enter Delivery Date">
+				<small
+					*ngIf="orderForm.get('deliverydate')?.invalid && orderForm.get('deliverydate')?.touched || !isOrderFormValid && driverForm?.get('deliverydate')?.invalid">Delivery
+					Date is Required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Vehicle Number</label>
+				<select class="form-select" formControlName="vehicleNumber" aria-label="Default select example">
+					@for(data of assignedVehicles; track data.vehiclenumber;let i= $index){
+					<option value={{data.vehiclenumber}}>{{data.vehiclenumber}}</option>
+					}
+					<option value="not assigned">No Vehicle right now</option>
+				</select>
+				<small
+					*ngIf="orderForm.get('vehicleNumber')?.invalid && orderForm.get('vehicleNumber')?.touched || !isOrderFormValid && orderForm.get('vehicleNumber')?.invalid">Invalid
+					Vehicle Number.</small>
+			</div>
+			<div class="form-group">
+				<div class="p-3">
+					<label for="exampleInputEmail1">Location</label>
+					<i (click)="open('selectLocation')" class="bi bi-geo-alt-fill p-2"></i>
+					<small style="color: blueviolet;" *ngIf="orderForm.value.location!== null">latitude:
+						{{orderForm.value.location.lat}}
+						longitude:{{orderForm.value.location.lng}}</small>
+				</div>
+				<select (change)="open('selectLocation')" (mousedown)="forceTrigger()" class="form-select"
+					formControlName="location">
+					aria-label="Default select example">
+					@for (data of locations; track data.id) {
+					<option [ngValue]="{ lng: data.lng, lat: data.lat }">{{ data?.name }}</option>
+					}
+				</select>
+				<small
+					*ngIf="orderForm.get('location')?.invalid && orderForm.get('location')?.touched && orderForm.value.location=== null || !isOrderFormValid && orderForm.get('location')?.invalid  && orderForm.value.location=== null">Invalid
+					Location</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Order Status</label>
+				<select class="form-select" formControlName="orderstatus" aria-label="Default select example">
+					<option value="Delivered">Delivered</option>
+					<option value="not-delivered">Not Delivered</option>
+					<option value="delivering">Delivering</option>
+					<option value="Returned">Returned</option>
+					<option value="other">other</option>
+				</select>
+				<small
+					*ngIf="orderForm.get('orderstatus')?.invalid && orderForm.get('orderstatus')?.touched || !isOrderFormValid && orderForm.get('orderstatus')?.invalid">Order
+					Status is required.</small>
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Payment Status</label>
+				<select class="form-select" formControlName="paymentstatus" aria-label="Default select example">
+					<option value="paid">Paid</option>
+					<option value="not-paid">Not Paid</option>
+					<option value="pending">Pending</option>
+					<option value="internal-issue">Internal Issue</option>
+					<option value="other">other</option>
+				</select>
+				<small
+					*ngIf="orderForm.get('paymentstatus')?.invalid && orderForm.get('paymentstatus')?.touched || !isOrderFormValid && orderForm.get('paymentstatus')?.invalid">Order
+					Status is required.</small>
+			</div>
+			<div class="d-flex justify-content-center">
+				<div class="example-flex-containe d-flex justify-content-evenly w-50 py-3">
+					<button type="button" class="btn btn-secondary p-2" aria-label="Close"
+						(click)="closeFn(d,orderForm)">Cancel</button>
+					<button class="btn btn-primary submit border rounded" type="submit">
+						Add
+					</button>
+				</div>
+			</div>
+		</form>
+
+	</div>
+</ng-template>
+<ng-template #telephone let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">{{action.label}}</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		<app-telephone></app-telephone>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-primary" (click)="c('Save click')">Save</button>
+	</div>
+</ng-template>
+<ng-template #trackVehicle let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">{{action.label}}</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		<div class="">
+			<app-map [position]="action.location"></app-map>
+		</div>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-primary" (click)="c('Save click')">OK</button>
+	</div>
+</ng-template>
+<ng-template #selectLocation let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Select Location</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="resetSelectLocationFn(d)"></button>
+	</div>
+	<div class="modal-body">
+		<div class="">
+			<app-map (newLocation)="onChange($event)" [position]="position" [action]=action.name></app-map>
+		</div>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-primary" (click)="confirmLocation()"
+			*ngIf="orderForm.value.location=== null">OK</button>
+		<button type="button" class="btn btn-secondary p-2" *ngIf="orderForm.value.location!== null"
+			(click)="closeSelectLocationFn(d)">Close</button>
+
+	</div>
+</ng-template>
+
+<button class={{action.class}} (click)="open(action.name)"><i class={{action.icon}}></i> {{action.label}}</button>

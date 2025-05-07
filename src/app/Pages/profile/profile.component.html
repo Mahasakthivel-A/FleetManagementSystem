@@ -1,0 +1,121 @@
+<div class="d-flex flex-column justify-content-center  body p-3">
+    <div class="border p-3 ">
+        <div class="d-flex justify-content-between">
+            <h3>Profile</h3>
+            <button *ngIf="UserData?.role==='superadmin' || UserData?.role==='admin'" class="btn btn-warning" (click)="edit=!edit" >{{edit ? "Cancel" : "
+                Edit"}}</button>
+        </div>
+        <form [formGroup]="profileForm" (ngSubmit)="profileFormFn()">
+            <div class="d-flex justify-content-center">
+                <div class="d-flex justify-content-end align-items-end">
+                    <img [src]="profileForm.value.profileImage.base64 || 'user-profile.jpg'"
+                        class="border rounded-circle p-1" width="200px" height="200px"
+                        [alt]="profileForm.value.profileImage.name || 'null'">
+                    <div *ngIf="(UserData?.role==='superadmin' || UserData?.role==='admin') && edit"
+                        class="position-absolute d-flex justify-content-center align-items-center bg-primary position-relative border rounded-circle"
+                        style="width: 55px;height: 55px;">
+                        <label class="bg-primary text-white">
+                            <input type="file" class="border rounded-circle bg-primary"
+                                style="width: 60px;height: 60px;" (change)="profileUpdate($event)" accept="image/*"
+                                hidden />
+                            <i class="bi bi-camera-fill"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            @if((UserData?.role==='superadmin' || UserData?.role==='admin') && edit){
+            <div class="d-flex">
+                <div class="form-group w-100">
+                    <label for="exampleInputEmail1">Name</label>
+                    <input type="text" formControlName="name" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" placeholder="Ente Name">
+                    <small
+                        *ngIf="profileForm?.get('name')?.invalid && profileForm?.get('name')?.touched || !isprofileFormValid && profileForm?.get('name')?.invalid">Invalid
+                        Name</small>
+                </div>
+                <!-- <div class="form-group w-50 w-50">
+                    <label for="exampleInputEmail1">Last Name</label>
+                    <input type="text" formControlName="lastname" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" placeholder="Enter Last Name">
+                    <small
+                        *ngIf="profileForm?.get('lastname')?.invalid && profileForm?.get('lastname')?.touched || !isprofileFormValid && profileForm?.get('lastname')?.invalid">Invalid
+                        Name</small>
+                </div> -->
+            </div>
+            <div class="d-flex">
+                <div class="form-group w-50">
+                    <label for="exampleInputEmail1">Email address</label>
+                    <input type="email" formControlName="email" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" placeholder="Enter email">
+                    <small *ngIf="profileForm?.get('email')?.invalid && profileForm?.get('email')?.touched ">Invalid
+                        Email</small>
+                </div>
+                <div class="form-group w-50 py-4">
+                    <div class=" form-group d-flex justify-content-around">
+                        <div *ngIf="UserData?.role==='superadmin'" class="form-check">
+                            <input class="form-check-input" type="radio" id="superadmin" value="superadmin"
+                                formControlName="role" />
+                            <label class="form-check-label" for="option1">Super Admin</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="admin" value="admin"
+                                formControlName="role" />
+                            <label class="form-check-label" for="option2">Admin</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="tenant" value="tenant"
+                                formControlName="role" />
+                            <label class="form-check-label" for="option2">Tenant</label>
+                        </div>
+                        <small class="error-message"
+                            *ngIf="profileForm.get('role')?.invalid && profileForm.get('role')?.touched">Role is
+                            Required.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex">
+                <div class="form-group w-50">
+                    <label for="exampleInputEmail1">Location</label>
+                    <select class="form-select" formControlName="location" aria-label="Default select example">
+                        <option value="coimbatore">Coimbatore</option>
+                        <option value="tirupur">Tirupur</option>
+                        <option value="madurai">Madurai</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="other">other</option>
+                    </select>
+                    <small
+                        *ngIf="profileForm.get('location')?.invalid && profileForm.get('location')?.touched || !isprofileFormValid && profileForm.get('location')?.invalid">Location
+                        is required.</small>
+                </div>
+                <div class="form-group w-50">
+                    <label for="exampleInputEmail1">Mobile No</label>
+                    <input type="text" formControlName="mobile" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" placeholder="Enter Mobile No.">
+                    <small *ngIf="profileForm?.get('mobile')?.invalid && profileForm?.get('mobile')?.touched ">Invalid
+                        Phone Number</small>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <div class="example-flex-containe d-flex justify-content-evenly w-50 py-3">
+                    <button class="btn btn-primary submit border rounded" type="submit">
+                        Submit
+                    </button>
+                </div>
+            </div>
+            }
+            @else{
+            <div class="d-flex p-3 flex-column align-items-center">
+                <div>
+                    <h2 class="form-group">Name :{{capitalizeFirstLetter(UserData?.name)}}</h2>
+                    <h2 class="form-group">Role : {{capitalizeFirstLetter(UserData?.role)}} </h2>
+                    <h2 class="form-group">Email : {{UserData?.email}} </h2>
+                    <h2 class="form-group">Phone Number : {{UserData?.mobile || "Not Given"}} </h2>
+                    <h2 class="form-group">Location : {{UserData?.location || "Not Given"}} </h2>
+                </div>
+            </div>
+            }
+        </form>
+    </div>
+</div>
