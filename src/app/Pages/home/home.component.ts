@@ -6,6 +6,7 @@ import { Chart } from 'chart.js/auto';
 import { NgbPaginationModule, NgbTypeaheadModule } from '@ng-bootstrap/ng-bootstrap';
 import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment.prod';
 
 
 export interface iCardData {
@@ -59,7 +60,7 @@ export class HomeComponent implements OnInit {
 
   }
   token!: string
-  getDashboardURL: string = "http://localhost:8080/api/user/dashboard/details"
+  getDashboardURL: string = `${environment.apiBaseUrl}/api/user/dashboard/details`
   ngOnInit(): void {
     this.createChart();
     this.getDashboardDetailsFn();

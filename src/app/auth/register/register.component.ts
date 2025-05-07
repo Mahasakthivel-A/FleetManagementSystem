@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { APIService } from '../../services/APIService/api.service';
+import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-register',
@@ -15,7 +16,7 @@ import { APIService } from '../../services/APIService/api.service';
   styleUrl: './register.component.scss'
 })
 export class RegisterComponent {
-  registerURL: string = "http://localhost:8080/api/auth/register"
+  registerURL: string = `${environment.apiBaseUrl}/api/auth/register`
   showPassword: boolean = false;
   registerForm: FormGroup = new FormGroup({
     UserRole: new FormControl(null, [Validators.required]),
