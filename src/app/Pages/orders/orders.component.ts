@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment.prod';
 
 interface iAddButton {
   name: string,
@@ -67,7 +68,7 @@ export class OrdersComponent implements OnInit {
   token!: string
   collectionSize = orders.length;
   orders!: iOrder[];
-  getAllOrders: string = "http://localhost:8080/api/order/getall"
+  getAllOrders: string = `${environment.apiBaseUrl}/api/order/getall`
   trackButton: iTrackButton = {
     name: "trackVehicle",
     label: "",
