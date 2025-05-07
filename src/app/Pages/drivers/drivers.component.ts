@@ -5,6 +5,7 @@ import { NgbPaginationModule, NgbTypeaheadModule } from '@ng-bootstrap/ng-bootst
 import { DynamicModalComponent } from '../../component/dynamic-modal/dynamic-modal.component';
 import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment.prod';
 
 interface iDriver {
 	createdby: string,
@@ -63,7 +64,7 @@ export class DriversComponent implements OnInit {
 	currentPage!: number
 	totalPage !: number
 	drivers!: iDriver[];
-	getAllDriverURl: string = "http://localhost:8080/api/driver/getall"
+	getAllDriverURl: string = `${environment.apiBaseUrl}/api/driver/getall`
 	constructor(private apiService: APIService, private cdr: ChangeDetectorRef) {
 	}
 	ngOnInit(): void {

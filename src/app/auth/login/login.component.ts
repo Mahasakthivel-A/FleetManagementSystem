@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { APIService } from '../../services/APIService/api.service';
 import { ToastService } from '../../services/Toast/toast.service';
 import { ToastContainerComponent } from '../../component/Toast/Toast-Container/toast-container/toast-container.component';
+import { environment } from '../../../environments/environment.prod';
 
 
 @Component({
@@ -19,7 +20,7 @@ import { ToastContainerComponent } from '../../component/Toast/Toast-Container/t
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-  loginURL: string = "http://localhost:8080/api/auth/login"
+  loginURL: string = `${environment.apiBaseUrl}/api/auth/login`
   loginForm: FormGroup = new FormGroup({
     email: new FormControl(null, [Validators.required, Validators.pattern(/^[a-zA-Z0-9.{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,)]),
     password: new FormControl(null, [Validators.required, Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[@!#$%^&*()_+\-=\[\]{};':"\\|.<>\/?]).{8,}$/)])

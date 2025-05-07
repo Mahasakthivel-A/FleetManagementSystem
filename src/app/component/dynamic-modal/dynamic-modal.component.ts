@@ -10,6 +10,7 @@ import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import { environment } from '../../../environments/environment.prod';
 
 interface iPosition {
 	lat: number;
@@ -36,7 +37,7 @@ interface iVehicle {
 })
 export class DynamicModalComponent implements OnInit {
 	showPassword: boolean = false;
-	addOrderURL: string = 'http://localhost:8080/api/order/add'
+	addOrderURL: string = `${environment.apiBaseUrl}/api/order/add`
 	@Input() action!: any
 	@ViewChild('addVehicle') addVehiclePopup: ElementRef | undefined;
 	@ViewChild('addOrder') addOrderPopup: ElementRef | undefined;
@@ -111,7 +112,7 @@ export class DynamicModalComponent implements OnInit {
 	};
 	deleteFn(tab: string, id: string, fn: Function) {
 		if (tab === "order") {
-			const deleteURL = `http://localhost:8080/api/order/delete/${id}`
+			const deleteURL = `${environment.apiBaseUrl}/api/order/delete/${id}`
 			this.api.delete(deleteURL, {
 				headers: new HttpHeaders({
 					'Content-Type': 'application/json',
@@ -130,7 +131,7 @@ export class DynamicModalComponent implements OnInit {
 			})
 		}
 		else if (tab === 'driver') {
-			const deleteURL = `http://localhost:8080/api/driver/delete/${id}`
+			const deleteURL = `${environment.apiBaseUrl}/api/driver/delete/${id}`
 			this.api.delete(deleteURL, {
 				headers: new HttpHeaders({
 					'Content-Type': 'application/json',
@@ -149,7 +150,7 @@ export class DynamicModalComponent implements OnInit {
 			})
 		}
 		else if (tab === 'vehicle') {
-			const deleteURL = `http://localhost:8080/api/vehicle/delete/${id}`
+			const deleteURL = `${environment.apiBaseUrl}/api/vehicle/delete/${id}`
 			this.api.delete(deleteURL, {
 				headers: new HttpHeaders({
 					'Content-Type': 'application/json',
@@ -168,8 +169,8 @@ export class DynamicModalComponent implements OnInit {
 			})
 		}
 	}
-	driverURL: string = "http://localhost:8080/api/auth/register"
-	vehicleURL: string = "http://localhost:8080/api/vehicle/add"
+	driverURL: string = `${environment.apiBaseUrl}/api/auth/register`
+	vehicleURL: string = `${environment.apiBaseUrl}/api/vehicle/add`
 	location: any[] = [];
 	constructor(
 		config: NgbModalConfig,
@@ -262,7 +263,7 @@ export class DynamicModalComponent implements OnInit {
 	freeVehicles!: iVehicle[]
 	assignedVehicles!: iVehicle[]
 	getFreeVehicles() {
-		const getFreeVehiclesURL = 'http://localhost:8080/api/vehicle/get/all/free'
+		const getFreeVehiclesURL = `${environment.apiBaseUrl}/api/vehicle/get/all/free`
 		this.api.getAllUsers(getFreeVehiclesURL, {
 			headers: new HttpHeaders({
 				'Content-Type': 'application/json',
@@ -276,7 +277,7 @@ export class DynamicModalComponent implements OnInit {
 		})
 	}
 	getAssignedVehicles() {
-		const getAssignedVehiclesURL = 'http://localhost:8080/api/vehicle/get/all/assigned'
+		const getAssignedVehiclesURL = `${environment.apiBaseUrl}/api/vehicle/get/all/assigned`
 		this.api.getAllUsers(getAssignedVehiclesURL, {
 			headers: new HttpHeaders({
 				'Content-Type': 'application/json',
@@ -376,7 +377,7 @@ export class DynamicModalComponent implements OnInit {
 	}
 	freeDrivers !: any
 	getFreeDriversFn() {
-		const getFreeDriversURL = "http://localhost:8080/api/driver/get/free"
+		const getFreeDriversURL = `${environment.apiBaseUrl}/api/driver/get/free`
 		this.api.getAllUsers(getFreeDriversURL, {
 			headers: new HttpHeaders({
 				'Content-Type': 'application/json',
@@ -398,7 +399,7 @@ export class DynamicModalComponent implements OnInit {
 	}
 	async getDriverDetailsById() {
 		const id =await this.action.id;
-		const getDriverDetailsByIdURL =await `http://localhost:8080/api/driver/getDetails/${id}`
+		const getDriverDetailsByIdURL =await `${environment.apiBaseUrl}/api/driver/getDetails/${id}`
 		this.api.getAllUsers(getDriverDetailsByIdURL, {
 			headers: new HttpHeaders({
 				'Content-Type': 'application/json',
