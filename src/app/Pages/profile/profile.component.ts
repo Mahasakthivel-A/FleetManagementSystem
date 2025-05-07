@@ -4,6 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { jwtDecode } from 'jwt-decode';
 import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-profile',
@@ -45,8 +46,8 @@ export class ProfileComponent implements OnInit,DoCheck {
     const user_data = localStorage.getItem("User Data");
     const id = user_data ? JSON.parse(user_data)._id : null
     this.token = user_data ? JSON.parse(user_data).token : null
-    this.getUserById = `http://localhost:8080/api/user/get/${id}`
-    this.editUserById = `http://localhost:8080/api/user/edit/${id}`
+    this.getUserById = `${environment.apiBaseUrl}/api/user/get/${id}`
+    this.editUserById = `${environment.apiBaseUrl}/api/user/edit/${id}`
     // const parserToken = JSON.stringify(user_data)
     // const decodedData = jwtDecode(parserToken)
     // const stringifyDecodedData = JSON.stringify(decodedData)

@@ -5,6 +5,7 @@ import { NgbPaginationModule, NgbTypeaheadModule } from '@ng-bootstrap/ng-bootst
 import { DynamicModalComponent } from '../../component/dynamic-modal/dynamic-modal.component';
 import { APIService } from '../../services/APIService/api.service';
 import { HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment.prod';
 
 interface iVehicles {
 	id?: number;
@@ -92,7 +93,7 @@ export class VehiclesComponent {
 		this.token = token ? JSON.parse(token).token : null
 		this.getAllVehiclesFn();
 	}
-	getAllVehiclesURL: string = "http://localhost:8080/api/vehicle/get/all"
+	getAllVehiclesURL: string = `${environment.apiBaseUrl}/api/vehicle/get/all`
 	getAllVehiclesFn() {
 		this.api.postMethod(this.getAllVehiclesURL, { page: this.page, perPage: this.pageSize }, {
 			headers: new HttpHeaders({
