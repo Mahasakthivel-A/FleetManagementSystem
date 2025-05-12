@@ -250,12 +250,28 @@ export class DynamicModalComponent implements OnInit {
 		const updatedPayload = ({ ...this.driverForm.value, ...payload });
 		if (this.isDriverFormValid) {
 
-			this.api.postMethod(this.driverURL, updatedPayload).subscribe(async (result: any) => {
-				if (result.success) {
-					await console.log(result);
-					await setTimeout(() => window.location.reload(), 1000);
-				}
-			})
+			if (this.action.name.toLowerCase() === 'adddriver') {
+				this.api.postMethod(this.driverURL, updatedPayload).subscribe(async (result: any) => {
+					if (result.success) {
+						await console.log(result);
+						await setTimeout(() => window.location.reload(), 1000);
+					}
+				})
+			}
+			else if (this.action.name.toLowerCase() === 'editdriver') {
+				const editDriverByIdURL= `${environment.apiBaseUrl}/api/driver/edit/${this.action.id}`;
+				this.api.editUserById(editDriverByIdURL, updatedPayload,{
+					headers: new HttpHeaders({
+						'Content-Type': 'application/json',
+						'authorization': `Bearer ${this.token}`
+					})
+				}).subscribe(async (result: any) => {
+					if (result.success) {
+						await console.log(result);
+						await setTimeout(() => window.location.reload(), 1000);
+					}
+				})
+			}
 			console.log(this.driverForm);
 		}
 
@@ -285,7 +301,7 @@ export class DynamicModalComponent implements OnInit {
 			})
 		}).subscribe((data) => {
 			if (data.success) {
-				this.assignedVehicles = data.response 
+				this.assignedVehicles = data.response
 			}
 		})
 	}
@@ -370,8 +386,8 @@ export class DynamicModalComponent implements OnInit {
 	clearVehicleNumber() {
 		this.driverForm.patchValue({ vehicleNumber: null })
 	}
-	setVehicleNumber(){
-		if(this.action.name==='editDriver'){
+	setVehicleNumber() {
+		if (this.action.name === 'editDriver') {
 			this.getDriverDetailsById()
 		}
 	}
@@ -398,15 +414,15 @@ export class DynamicModalComponent implements OnInit {
 		})
 	}
 	async getDriverDetailsById() {
-		const id =await this.action.id;
-		const getDriverDetailsByIdURL =await `${environment.apiBaseUrl}/api/driver/getDetails/${id}`
+		const id = await this.action.id;
+		const getDriverDetailsByIdURL = await `${environment.apiBaseUrl}/api/driver/getDetails/${id}`
 		this.api.getAllUsers(getDriverDetailsByIdURL, {
 			headers: new HttpHeaders({
 				'Content-Type': 'application/json',
 				'authorization': `Bearer ${this.token}`
 			})
-		}).subscribe((data)=>{
-			this.driverForm.patchValue({...data.data,typeOfEmployee:data.data.typeofemployee,vehicleNumber:data.data.vehiclenumber,newVehicle:'false'})
+		}).subscribe((data) => {
+			this.driverForm.patchValue({ ...data.data, typeOfEmployee: data.data.typeofemployee, vehicleNumber: data.data.vehiclenumber, newVehicle: 'false' })
 			console.log('driverForm: ', this.driverForm);
 		}, async (err) => {
 			if (err.error.message === 'Token has expired') {

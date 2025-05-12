@@ -239,7 +239,7 @@
 					<button type="button" class="btn btn-secondary p-2" aria-label="Close"
 						(click)="closeFn(d,driverForm)">Cancel</button>
 					<button class="btn btn-primary submit border rounded" type="submit">
-						Add
+						{{ action.name.toLowerCase()==='adddriver' ? 'ADD' : action.name.toLowerCase()==='editdriver' ? "EDIT" : null }}
 					</button>
 				</div>
 			</div>
